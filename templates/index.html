@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🎓</div>
+        <h1>Grade Calculator</h1>
+        <p>Your academic performance, simplified.</p>
+    </div>
+
+    <form method="POST">
+
+        <h3>Student Details</h3>
+
+        <label>Student Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>USN</label>
+        <input type="text" name="usn" placeholder="Enter your USN" required>
+
+        <h3>Select Number of Subjects</h3>
+
+        <select name="subject_count" id="subject_count"
+                onchange="showSubjects()" required>
+            {% for n in range(1, 16) %}
+            <option value="{{ n }}"
+                {% if n == subject_count %}selected{% endif %}>
+                {{ n }} Subject{% if n > 1 %}s{% endif %}
+            </option>
+            {% endfor %}
+        </select>
+
+        <h3>Enter Subject Marks</h3>
+        <p class="hint">Enter obtained marks and maximum marks.</p>
+
+        {% for i in range(1, 16) %}
+        <div class="subject" id="subject{{ i }}">
+            <h4>Subject {{ i }}</h4>
+
+            <div class="fields">
+                <div>
+                    <label>Obtained Marks</label>
+                    <input type="number" name="sub{{ i }}"
+                           placeholder="e.g. 85" min="0"
+                           step="any">
+                </div>
+
+                <div>
+                    <label>Maximum Marks</label>
+                    <input type="number" name="max{{ i }}"
+                           placeholder="e.g. 100" min="0.01"
+                           step="any">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <button type="submit">Calculate My Result →</button>
+        <button type="reset" class="reset">Clear All</button>
+    </form>
+
+    {% if result %}
+        {% if result.error %}
+        <div class="result">
+            <h3>{{ result.error }}</h3>
+        </div>
+        {% else %}
+        <div class="result">
+            <h2>Academic Result</h2>
+            <p><b>Name:</b> {{ result.name }}</p>
+            <p><b>USN:</b> {{ result.usn }}</p>
+            <p><b>Total:</b> {{ result.total }} / {{ result.max_total }}</p>
+
+            <div class="score">
+                <span>{{ result.percentage }}%</span>
+                <small>Overall Percentage</small>
+            </div>
+
+            <div class="details">
+                <div>
+                    <small>GRADE</small>
+                    <h2>{{ result.grade }}</h2>
+                </div>
+                <div>
+                    <small>STATUS</small>
+                    <h2>{{ result.status }}</h2>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <footer>Student Grade Calculator | Academic Project</footer>
+</div>
+
+<script>
+function showSubjects() {
+    const count = Number(document.getElementById("subject_count").value);
+
+    for (let i = 1; i <= 15; i++) {
+        const box = document.getElementById("subject" + i);
+        const inputs = box.querySelectorAll("input");
+
+        if (i <= count) {
+            box.style.display = "block";
+            inputs.forEach(input => {
+                input.disabled = false;
+                input.required = true;
+            });
+        } else {
+            box.style.display = "none";
+            inputs.forEach(input => {
+                input.disabled = true;
+                input.required = false;
+            });
+        }
+    }
+}
+
+showSubjects();
+</script>
+
+</body>
+</html>
+

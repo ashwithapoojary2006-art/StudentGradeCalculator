@@ -1,0 +1,254 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #7158e2;
+    --dark: #251c55;
+    --light: #f5f3ff;
+    --text: #34304d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    padding: 35px 14px;
+    background:
+        radial-gradient(circle at top left, #a78bfa 0, transparent 35%),
+        linear-gradient(135deg, #17133b, #40328c, #7552c7);
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 28px;
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 25px 70px #100b354d;
+}
+
+.header {
+    text-align: center;
+    padding: 10px 0 25px;
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e8e2ff, #f4eaff);
+    font-size: 35px;
+    box-shadow: 0 8px 20px #7158e225;
+}
+
+h1 {
+    color: var(--dark);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.header p {
+    color: #9691aa;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+h3 {
+    color: var(--dark);
+    font-size: 15px;
+    margin: 22px 0 13px;
+}
+
+label {
+    display: block;
+    color: #514c68;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid #eae7f5;
+    border-radius: 11px;
+    background: #faf9ff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px #7158e219;
+}
+
+select {
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hint {
+    font-size: 11px;
+    color: #9993ad;
+    margin-top: -7px;
+    margin-bottom: 12px;
+}
+
+.subject {
+    background: linear-gradient(135deg, #faf9ff, #f4f1ff);
+    border: 1px solid #ece7ff;
+    border-radius: 15px;
+    padding: 14px;
+    margin: 12px 0;
+    transition: 0.2s;
+}
+
+.subject:focus-within {
+    border-color: #a99af2;
+    box-shadow: 0 5px 15px #7158e215;
+}
+
+.subject h4 {
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fields label {
+    font-size: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 19px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7158e2, #9b6ce8);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #7158e235;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.reset {
+    margin-top: 10px;
+    background: #efedfa;
+    color: #6654b7;
+    box-shadow: none;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #f4f1ff, #faf8ff);
+    border: 1px solid #e9e3ff;
+}
+
+.result h2 {
+    color: var(--dark);
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+.result p {
+    color: #504b67;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.score {
+    text-align: center;
+    padding: 22px 12px;
+    margin: 18px 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #40328c, #9570e8);
+    color: white;
+}
+
+.score span {
+    display: block;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.score small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.details div {
+    text-align: center;
+    background: white;
+    padding: 16px 8px;
+    border-radius: 12px;
+    border: 1px solid #ece7ff;
+}
+
+.details small {
+    color: #9690aa;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.details h2 {
+    color: var(--primary);
+    margin: 6px 0 0;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #aaa5bd;
+    font-size: 10px;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 19px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .fields {
+        gap: 8px;
+    }
+}
+
